@@ -15,6 +15,16 @@ class ResultScreen extends StatelessWidget {
     }
   }
 
+  getNote() {
+    if (bmiResult >= 25) {
+      return "You have a higher than normal body weight.\nTry to exercise more. 🏃‍♂️";
+    } else if (bmiResult > 18.5) {
+      return "your body weight is absolutely normal,\nGood job! 👍";
+    } else {
+      return "You have a lower than normal body weight.\nYou can eat a bit more. 🍔";
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -66,6 +76,7 @@ class ResultScreen extends StatelessWidget {
                         style: TextStyle(
                           color: Colors.green,
                           fontWeight: FontWeight.bold,
+                          fontSize: 22,
                         ),
                       ),
                       const SizedBox(height: 40),
@@ -79,9 +90,9 @@ class ResultScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 40),
                       Text(
-                        "your body weight is absolutely normal,\nGood job! 👍",
+                        getNote(),
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.grey[300], fontSize: 16),
+                        style: TextStyle(color: Colors.grey[300], fontSize: 18),
                       ),
                     ],
                   ),
