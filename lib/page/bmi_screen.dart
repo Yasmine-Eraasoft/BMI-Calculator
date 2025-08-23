@@ -1,4 +1,5 @@
 import 'package:bmi_calculator_app/core/colors.dart';
+import 'package:bmi_calculator_app/page/result_screen.dart';
 import 'package:bmi_calculator_app/widgets/gender_card.dart';
 import 'package:bmi_calculator_app/widgets/main_button.dart';
 import 'package:bmi_calculator_app/widgets/weight_age_card.dart';
@@ -33,7 +34,17 @@ class _BmiScreenState extends State<BmiScreen> {
             // Weight and age input field
             WeightAge(),
             // Calculate button
-            MainButton(onTap: () {}),
+            MainButton(
+              onTap: () {
+                double result = weight / ((height / 100) * (height / 100));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ResultScreen(bmiResult: result),
+                  ),
+                );
+              },
+            ),
           ],
         ),
       ),
